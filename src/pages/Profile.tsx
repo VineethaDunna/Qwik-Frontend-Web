@@ -19,6 +19,7 @@ import {
 	ChevronRight,
 	Shield,
 	Star,
+	Loader2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { apiFetch } from "@/lib/apiClient";
@@ -272,8 +273,15 @@ const Profile: React.FC = () => {
 		return (
 			<div className='min-h-screen bg-background pb-20'>
 				<Header showAuth={false} />
-				<main className='container py-6'>
-					<p>Loading profile…</p>
+				<main className='container py-4 md:py-6'>
+					<div className='flex items-center justify-center min-h-[60vh]'>
+						<div className='text-center space-y-3'>
+							<Loader2 className='h-8 w-8 animate-spin text-primary mx-auto' />
+							<p className='text-sm text-muted-foreground'>
+								Loading your profile...
+							</p>
+						</div>
+					</div>
 				</main>
 				<BottomNav />
 			</div>
